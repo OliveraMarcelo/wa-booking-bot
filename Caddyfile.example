@@ -1,0 +1,5 @@
+# Reemplazar {$DOMAIN} con el dominio real del cliente, por ejemplo: reservas.minegocio.com
+# Caddy gestiona SSL automaticamente con Let's Encrypt sin configuracion adicional.
+{$DOMAIN} {
+  reverse_proxy app:3000
+}

@@ -1,0 +1,71 @@
+# Configuración del negocio para wa-booking-bot
+# Copiar este archivo a config.yaml y completar con los datos reales del negocio.
+# config.yaml está en .gitignore — nunca commitear datos reales.
+
+# Información del negocio
+business:
+  name: "Mi Negocio"
+  whatsappNumber: "5491112345678"  # Número en formato internacional sin + (ej: 5491112345678)
+
+# Recursos disponibles para reservar (canchas, consultorios, etc.)
+# Cada recurso necesita un id único (usado en pricing y en la DB)
+resources:
+  - id: "cancha-1"
+    name: "Cancha 1"
+    type: "padel"      # Tipo descriptivo: padel, tenis, squash, etc.
+  - id: "cancha-2"
+    name: "Cancha 2"
+    type: "padel"
+
+# Horarios por día de la semana
+# Formato de hora: HH:MM (24h, siempre dos dígitos)
+# slotDurationMinutes: duración de cada turno en minutos
+schedule:
+  monday:
+    open: "08:00"
+    close: "22:00"
+    slotDurationMinutes: 90
+  tuesday:
+    open: "08:00"
+    close: "22:00"
+    slotDurationMinutes: 90
+  wednesday:
+    open: "08:00"
+    close: "22:00"
+    slotDurationMinutes: 90
+  thursday:
+    open: "08:00"
+    close: "22:00"
+    slotDurationMinutes: 90
+  friday:
+    open: "08:00"
+    close: "22:00"
+    slotDurationMinutes: 90
+  saturday:
+    open: "09:00"
+    close: "20:00"
+    slotDurationMinutes: 90
+  sunday:
+    open: "09:00"
+    close: "20:00"
+    slotDurationMinutes: 90
+
+# Precio por turno en moneda local (ARS), por recurso
+# Las keys deben coincidir exactamente con los ids de la sección resources
+pricing:
+  cancha-1: 8000
+  cancha-2: 8000
+
+# Minutos que tiene el cliente para completar el pago antes que la reserva expire
+# Máximo: 1440 (24 horas)
+ttlMinutes: 30
+
+# Mensajes que el bot envía al cliente
+# Soportan placeholders: {business.name}, {resource.name}, {date}, {time}, {bookingId}
+# Los placeholders son interpolados por el servicio de mensajería, no por el loader
+messages:
+  welcome: "¡Hola! Bienvenido/a a {business.name}. ¿Qué querés hacer?"
+  menu: "Seleccioná una opción:\n1️⃣ Reservar turno\n2️⃣ Mis reservas\n3️⃣ Cancelar reserva"
+  confirmation: "✅ Tu reserva en {resource.name} para el {date} a las {time} está confirmada. ID: {bookingId}"
+  expiry: "⏰ Tu reserva pendiente expiró. Podés hacer una nueva reserva cuando quieras."
+  reminder: "🎾 Recordatorio: mañana tenés turno en {resource.name} a las {time}. ¡Te esperamos!"

@@ -1,0 +1,15 @@
+# Uso: docker-compose -f docker-compose.yml -f docker-compose.dev.yml up
+services:
+  app:
+    build:
+      context: .
+      target: builder
+    command: npx tsx watch src/server.ts
+    volumes:
+      - ./src:/app/src
+    environment:
+      NODE_ENV: development
+
+  caddy:
+    profiles:
+      - production

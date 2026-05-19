@@ -3,3 +3,9 @@ dist/
 .env
 .env.local
 *.log
+coverage/
+.DS_Store
+*.js.map
+_bmad/
+_bmad-output/
+.claude/
